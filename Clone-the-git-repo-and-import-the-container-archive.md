@@ -68,3 +68,38 @@ In the top of the listing is three included shall scripts to help with these tas
 |archive_split.sh|Archive splitting script, not needed but included for info and reference|
 |archives_combine.sh|To combine the archives for before running the next script, you can also pipe the commands, but we try to keep things clear and simple.|
 |lxc_import_archive.sh|Importing the combined archive as a new Linux container called octo, you can rename it once imported with `lxc rename` comand.|
+
+There are at least two ways to run the shell scripts in your linux environment:
+
+```bash
+your-username@lxc-server:~/octoprint_lxc$ ./archives_combine.sh
+```
+or 
+
+```bash
+your-username@lxc-server:~/octoprint_lxc$ bash archives_combine.sh
+```
+
+After running the script you should have one new file: `octoprint_1.8.7.tar.gz`
+
+The second step import the archive into lxc:
+
+```bash
+your-username@lxc-server:~/octoprint_lxc$ bash lxc_import_archive.sh
+```
+
+This again will take several minutes to complete. On completion you will get a message stating that the import completed successfully. 
+
+You can view the import with `lxc list`:
+
+```bash
+your-username@lxc-server:~/octoprint_lxc/archive$ lxc list
++-------------------+---------+---------------------+------+-----------+-----------+
+|       NAME        |  STATE  |        IPV4         | IPV6 |   TYPE    | SNAPSHOTS |
++-------------------+---------+---------------------+------+-----------+-----------+
+| octo              | STOPPED |                     |      | CONTAINER | 0         |
++-------------------+---------+---------------------+------+-----------+-----------+
+```
+You can now use `lxc start` and your container should connect and assign a new IP from DHCP if you completed the bridge setup and LXC initialization correctly. See the section on LXD preparation and setup.
+
+If you see an IP address after starting the container, you're all set and can now connect to octoprint using [http://octo.local](http://octo.local)
