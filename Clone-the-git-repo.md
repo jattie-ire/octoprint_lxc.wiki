@@ -1,3 +1,5 @@
+# Clone the repo
+
 To clone the repo on your Linux server, you would typically start in the home folder to check out the repo and work on the content.
 
 ```git
@@ -15,6 +17,7 @@ remote: Compressing objects: 100% (46/46), done.
 Receiving objects:   6% (8/115), 159.21 MiB | 8.93 MiB/s
 
 ```
+# Change into the repo archive folder
 
 ``` bash
 your-username@lxc-server:~$ cd octoprint_lxc
@@ -56,3 +59,12 @@ total 1153320
 -rw-r--r-- 1 your-username your-username 30892897 May 25 08:33 octoprint_split_1.8.7.tar.gz.ax
 your-username@lxc-server:~/octoprint_lxc/archive$
 ```
+You should see 24 archive chunks that needs to be combined again. 
+
+In the top of the listing is three included shall scripts to help with these tasks.
+
+|File|Purpose|
+|----|-------|
+|archive_split.sh|Archive splitting script, not needed but included for info and reference|
+|archives_combine.sh|To combine the archives for before running the next script, you can also pipe the commands, but we try to keep things clear and simple.|
+|lxc_import_archive.sh|Importing the combined archive as a new Linux container called octo, you can rename it once imported with `lxc rename` comand.|
